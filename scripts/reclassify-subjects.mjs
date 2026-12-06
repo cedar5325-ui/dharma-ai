@@ -45,8 +45,8 @@ function inferSubject(name) {
 
   if (hasAny(n, ["과학탐구실험"])) return "과학탐구실험";
   if (hasAny(n, ["통합과학"])) return "통합과학";
-  if (hasAny(n, ["융합과학"])) return "융합과학";
-  if (hasAny(n, ["생태와환경", "생태와 환경"])) return "생태와 환경";
+  if (hasAny(n, ["융합과학"])) return "과학";
+  if (hasAny(n, ["생태와환경", "생태와 환경"])) return "과학";
   // 사회·역사 계열
 if (hasAny(n, ["한국사"])) return "한국사";
 if (hasAny(n, ["세계사"])) return "세계사";
@@ -128,7 +128,7 @@ if (hasAny(n, ["가정과학"])) return "가정과학";
 
 
 // 선택·융합 과목
-if (hasAny(n, ["환경"])) return "환경";
+if (hasAny(n, ["환경"])) return "과학";
 if (n.startsWith("교육학")) return "교육학";
 if (n.startsWith("심리학")) return "심리학";
 
@@ -238,10 +238,10 @@ if (hasAny(n, ["논리학"])) return "논리학";
     return "물질과 에너지";
 
   if (hasAny(n, ["생활과과학", "생활과 과학"]))
-    return "생활과 과학";
+    return "과학";
 
   if (hasAny(n, ["과학과제연구", "과학과제 연구"]))
-    return "과학과제연구";
+    return "과학";
 
   if (
     hasAny(n, [
@@ -251,10 +251,10 @@ if (hasAny(n, ["논리학"])) return "논리학";
       "과학 탐구",
     ])
   )
-    return "과학탐구";
+    return "과학";
 
   if (hasAny(n, ["공통과학2", "공통과학Ⅱ", "공통과학"]))
-    return "공통과학";
+    return "과학";
 
   if (hasAny(n, ["보건"])) return "보건";
 
@@ -286,7 +286,7 @@ if (hasAny(n, ["3학년전과목주제추천", "반도체공학과"]))
 
 // 융합 프로젝트
 if (hasAny(n, ["교과융합탐구프로젝트소감문"]))
-  return "융합과학";
+  return "과학";
 
 // 법·정치·사회
 if (hasAny(n, ["국제법"]))
@@ -364,7 +364,7 @@ if (
     "자원순환",
   ])
 )
-  return "환경";
+  return "과학";
 
 // 체육
 if (
