@@ -10,7 +10,17 @@ function formatBytes(value: number | null | undefined) {
   if (value < 1024 * 1024) return Math.round(value / 1024) + "KB";
   return (value / 1024 / 1024).toFixed(1) + "MB";
 }
+function cleanMaterialDisplayName(name: string) {
+  if (!name) return "";
 
+  return name
+    // 확장자 제거 전 이름 정리
+    .replace(/_([가-힣]{2,4})\.hwp$/u, ".hwp")
+    .replace(/_([가-힣]{2,4})\.hwpx$/u, ".hwpx")
+    .replace(/_([가-힣]{2,4})\.docx$/u, ".docx")
+    // 제목처럼 확장자가 없을 때
+    .replace(/_([가-힣]{2,4})$/u, "");
+}
 export default function MaterialsPage() {
   const [subject, setSubject] = useState("전체");
   const [subjects, setSubjects] = useState<string[]>([]);
@@ -180,9 +190,9 @@ export default function MaterialsPage() {
     ? "세특"
     : "일반 자료"}
 </div>
-                <h3>{item.title || item.fileName || "제목 없는 자료"}</h3>
+                <h3>{cleanMaterialDisplayName(item.title || item.fileName || "제목 없는 자료")}</h3>
                 <p>{item.subject || "분류 대기"} · {item.unit || "단원 미분류"}</p>
-                <p className="fileName">{item.fileName}</p>
+                <p className="fileName">{cleanMaterialDisplayName(item.fileName || "")}</p>
                 <strong>
                   {item.priceLabel || Number(item.price || 20000).toLocaleString("ko-KR") + "원"}
                   {item.sizeBytes ? " · " + formatBytes(item.sizeBytes) : ""}
