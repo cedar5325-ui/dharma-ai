@@ -32,3 +32,5 @@ scripts/repair-info-subjects.mjs
 scripts/repair-math-subjects.mjs
 scripts/review-info-subjects.mjs
 scripts/review-math-subjects.mjs
+scripts/check-recent-uploads.mjs
+scripts/repair-numbered-subjects.mjs
