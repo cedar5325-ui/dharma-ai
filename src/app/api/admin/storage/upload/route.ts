@@ -118,6 +118,10 @@ function inferSubject(name: string) {
     // 국어
     ["국어", "국어"],
     ["공통국어", "국어"],
+    ["공통국어1", "국어"],
+    ["공통국어2", "국어"],
+    ["공통국어Ⅰ", "국어"],
+    ["공통국어Ⅱ", "국어"],
     ["독서", "국어"],
     ["독서와작문", "국어"],
     ["독서와 작문", "국어"],
@@ -155,6 +159,10 @@ function inferSubject(name: string) {
     ["융합탐구", "과학"],
     ["환경", "과학"],
     ["통합과학", "통합과학"],
+    ["통합과학1", "통합과학"],
+    ["통합과학2", "통합과학"],
+    ["통합과학Ⅰ", "통합과학"],
+    ["통합과학Ⅱ", "통합과학"],
     ["과학탐구실험", "과학탐구실험"],
     ["물질과 에너지", "물질과 에너지"],
     ["물질과에너지", "물질과 에너지"],
@@ -218,7 +226,14 @@ function inferSubject(name: string) {
 
   // 파일명 맨 앞에서부터 연속된 과목/활동명만 읽음
   for (const part of parts) {
-    const subject = aliases.get(part);
+    const subject =
+      aliases.get(part) ||
+      aliases.get(
+        part
+          .normalize("NFKC")
+          .replace(/\s*(?:[12]|II|I)$/u, "")
+          .trim()
+      );
 
     if (!subject) {
       break;
